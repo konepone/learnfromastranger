@@ -1,0 +1,12 @@
+---
+import Base from "../../layouts/Base.astro";
+import Card from "../../components/Card.astro";
+import { sorted } from "../../lib/posts";
+const items = await sorted("episodes");
+---
+<Base title="Episodes" description="All episodes of the podcast Learn from a stranger.">
+  <div class="wrap">
+    <h1>Episodes</h1>
+    <div class="grid">{items.map((e) => <Card entry={e} base="episodes" />)}</div>
+  </div>
+</Base>

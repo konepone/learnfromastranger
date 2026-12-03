@@ -1,0 +1,26 @@
+---
+// Zwei-Klick-Lösung: Spotify wird erst nach Klick geladen (keine Daten an Spotify beim Seitenaufruf).
+import { spotifyEmbed } from "../lib/posts";
+interface Props { url: string }
+const { url } = Astro.props;
+---
+<div class="player" data-src={spotifyEmbed(url)}>
+  <p>Clicking "Load player" loads content from Spotify, which may set cookies.</p>
+  <div class="actions">
+    <button type="button" class="btn">Load player</button>
+    <a class="btn ghost" href={url} target="_blank" rel="noopener">Open in Spotify</a>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".player[data-src]").forEach((box) => {
+    box.querySelector("button")?.addEventListener("click", () => {
+      const f = document.createElement("iframe");
+      f.src = box.dataset.src!;
+      f.loading = "lazy";
+      f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+      f.title = "Spotify player";
+      box.replaceChildren(f);
+    });
+  });
+</script>

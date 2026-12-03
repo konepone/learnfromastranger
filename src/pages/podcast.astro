@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import { SPOTIFY_SHOW, ANCHOR } from "../lib/site";
+---
+<Base title="Podcast">
+  <div class="narrow">
+    <h1>Podcast</h1>
+    <img src="/images/seiten/podcast.jpg" alt="" width="1600" height="1067" />
+    <p>Looking for a different platform to listen to the podcast? We got you sorted, check out all the supported platforms here.</p>
+    <p style="display:flex;gap:.75rem;flex-wrap:wrap">
+      <a class="btn" href={SPOTIFY_SHOW} target="_blank" rel="noopener">Listen on Spotify</a>
+      <a class="btn ghost" href={ANCHOR} target="_blank" rel="noopener">All platforms</a>
+    </p>
+  </div>
+</Base>

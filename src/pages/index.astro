@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import Card from "../components/Card.astro";
+import SpotifyPlayer from "../components/SpotifyPlayer.astro";
+import { sorted, excerpt } from "../lib/posts";
+import { SPOTIFY_SHOW } from "../lib/site";
+const episodes = await sorted("episodes");
+const latest = episodes[0];
+---
+<Base>
+  <div class="wrap">
+    <p class="quote">“Remember that every good friend was once a stranger”</p>
+
+    <section class="intro">
+      <div class="text">
+        <p>‘Learn from a stranger’ is a podcast hosted by Karin Byom, a people person, interested in learning about how people live their lives.</p>
+        <a class="btn" href={SPOTIFY_SHOW} target="_blank" rel="noopener">Listen Now</a>
+      </div>
+      <img src="/images/seiten/karin.jpg" alt="Karin Byom" width="1000" height="666" />
+    </section>
+
+    {latest && (
+      <section class="narrow">
+        <h2 class="section-title">Latest Broadcast</h2>
+        <h3><a href={`/episodes/${latest.id}`}>{latest.data.title}</a></h3>
+        <p>{excerpt(latest.body, 600)}</p>
+        {latest.data.spotify && <SpotifyPlayer url={latest.data.spotify} />}
+      </section>
+    )}
+
+    <h2 class="section-title">Episodes</h2>
+    <div class="grid">
+      {episodes.map((e) => <Card entry={e} base="episodes" />)}
+    </div>
+  </div>
+</Base>

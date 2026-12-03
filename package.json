@@ -1,0 +1,25 @@
+{
+  "name": "learnfromastranger",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/konepone/learnfromastranger.git"
+  },
+  "bugs": {
+    "url": "https://github.com/konepone/learnfromastranger/issues"
+  },
+  "homepage": "https://github.com/konepone/learnfromastranger#readme",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/poppins": "^5.3.0",
+    "astro": "^7.4.14"
+  },
+  "private": true,
+  "type": "module"
+}

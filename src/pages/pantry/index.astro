@@ -1,0 +1,13 @@
+---
+import Base from "../../layouts/Base.astro";
+import Card from "../../components/Card.astro";
+import { sorted } from "../../lib/posts";
+const items = await sorted("pantry");
+---
+<Base title="Pantry" description="Recipes from the guests of Learn from a stranger.">
+  <div class="wrap">
+    <h1>Pantry</h1>
+    <p class="meta">Recipes our guests shared with us.</p>
+    <div class="grid">{items.map((e) => <Card entry={e} base="pantry" />)}</div>
+  </div>
+</Base>

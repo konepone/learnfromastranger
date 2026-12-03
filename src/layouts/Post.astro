@@ -1,0 +1,17 @@
+---
+import Base from "./Base.astro";
+import SpotifyPlayer from "../components/SpotifyPlayer.astro";
+import { thumb, excerpt, fmtDate } from "../lib/posts";
+interface Props { entry: any; back: { href: string; label: string } }
+const { entry, back } = Astro.props;
+const img = thumb(entry);
+---
+<Base title={entry.data.title} description={excerpt(entry.body, 160)} image={img}>
+  <article class="post narrow">
+    <span class="meta">{fmtDate(entry.data.date)}</span>
+    <h1>{entry.data.title}</h1>
+    {entry.data.spotify && <SpotifyPlayer url={entry.data.spotify} />}
+    <div class="prose"><slot /></div>
+    <a class="back" href={back.href}>← {back.label}</a>
+  </article>
+</Base>

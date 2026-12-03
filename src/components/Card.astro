@@ -1,0 +1,12 @@
+---
+import { thumb, excerpt, fmtDate } from "../lib/posts";
+interface Props { entry: any; base: string }
+const { entry, base } = Astro.props;
+const img = thumb(entry);
+---
+<a class="card" href={`/${base}/${entry.id}`}>
+  {img && <img src={img} alt="" loading="lazy" width="400" height="300" />}
+  <span class="meta">{fmtDate(entry.data.date)}</span>
+  <h3>{entry.data.title}</h3>
+  <p>{excerpt(entry.body)}</p>
+</a>
