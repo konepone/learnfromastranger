@@ -1,6 +1,6 @@
 # Learn from a stranger
 
-Website des Podcasts, gebaut mit [Astro](https://astro.build), gehostet auf Cloudflare Pages.
+Website des Podcasts, gebaut mit [Astro](https://astro.build), gehostet auf Cloudflare Workers.
 
 - Episoden: `src/content/episodes/*.md`
 - Rezepte (Pantry): `src/content/pantry/*.md`
@@ -14,4 +14,4 @@ npm install
 npm run dev
 ```
 
-Cloudflare Pages: Build command `npm run build`, Output `dist`.
+Cloudflare Workers (statische Assets, siehe `wrangler.jsonc`): Build command `npm run build`, Deploy command `npx wrangler deploy`.
